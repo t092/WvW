@@ -1,0 +1,5 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Temporary art export script
+.art_export_tmp.py

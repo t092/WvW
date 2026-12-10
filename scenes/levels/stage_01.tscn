@@ -1,0 +1,245 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_01.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_soldier.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/weapon_pickup.tscn" id="5_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2880, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_wide"]
+size = Vector2(156, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_small"]
+size = Vector2(124, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss_trigger"]
+size = Vector2(32, 360)
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1_stage")
+
+[node name="BackgroundLayer" type="Node2D" parent="."]
+z_index = -10
+
+[node name="FallbackSky" type="ColorRect" parent="BackgroundLayer"]
+z_index = -1
+offset_right = 2880.0
+offset_bottom = 360.0
+color = Color(0.38, 0.76, 0.98, 1)
+
+[node name="BuildingsLayer" type="Node2D" parent="."]
+z_index = -4
+
+[node name="PropsLayer" type="Node2D" parent="."]
+z_index = -2
+
+[node name="GroundVisuals" type="Node2D" parent="."]
+z_index = -1
+
+[node name="FallbackGround" type="ColorRect" parent="GroundVisuals"]
+z_index = -1
+offset_top = 320.0
+offset_right = 2880.0
+offset_bottom = 384.0
+color = Color(0.35, 0.37, 0.4, 1)
+
+[node name="WorldFloor" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldFloor"]
+position = Vector2(1440, 352)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+position = Vector2(-16, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+position = Vector2(2816, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ArenaLeftWall" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLeftWall"]
+position = Vector2(2144, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="RoofLow1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(230, 254)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofLow1"]
+shape = SubResource("RectangleShape2D_plat_small")
+one_way_collision = true
+
+[node name="RoofMid1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(470, 206)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofMid1"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="RoofTall1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(760, 158)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofTall1"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="RoofLow2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(980, 254)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofLow2"]
+shape = SubResource("RectangleShape2D_plat_small")
+one_way_collision = true
+
+[node name="RoofMid2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1260, 206)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofMid2"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="RoofTall2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1520, 158)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofTall2"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="RoofLow3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1760, 254)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofLow3"]
+shape = SubResource("RectangleShape2D_plat_small")
+one_way_collision = true
+
+[node name="RoofMid3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1980, 206)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofMid3"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="RoofArena" type="StaticBody2D" parent="Platforms"]
+position = Vector2(2360, 254)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RoofArena"]
+shape = SubResource("RectangleShape2D_plat_wide")
+one_way_collision = true
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(88, 320)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+limit_left = 0
+limit_top = 0
+limit_right = 2800
+limit_bottom = 360
+script = ExtResource("3_cam")
+target_path = NodePath("../Player")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="SoldierPistol1" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(360, 320)
+weapon_kind = 0
+
+[node name="SoldierPistol2" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(470, 200)
+weapon_kind = 0
+patrol_distance = 36.0
+
+[node name="SoldierSMG1" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(650, 320)
+weapon_kind = 1
+
+[node name="SoldierPistol3" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(960, 256)
+weapon_kind = 0
+patrol_distance = 24.0
+
+[node name="SoldierSMG2" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(1140, 320)
+weapon_kind = 1
+
+[node name="SoldierRPG1" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(1260, 196)
+weapon_kind = 2
+patrol_distance = 30.0
+
+[node name="SoldierSMG3" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(1480, 320)
+weapon_kind = 1
+
+[node name="SoldierRPG2" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(1760, 252)
+weapon_kind = 2
+patrol_distance = 24.0
+
+[node name="SoldierSMG4" parent="Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(1980, 204)
+weapon_kind = 1
+patrol_distance = 32.0
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="PickupRifle" parent="Pickups" instance=ExtResource("5_pickup")]
+position = Vector2(760, 152)
+upgrade_to = 2
+
+[node name="PickupMachineGun" parent="Pickups" instance=ExtResource("5_pickup")]
+position = Vector2(1520, 152)
+upgrade_to = 3
+
+[node name="BossTrigger" type="Area2D" parent="."]
+position = Vector2(2240, 180)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger"]
+shape = SubResource("RectangleShape2D_boss_trigger")
+
+[node name="Boss" parent="." instance=ExtResource("6_boss")]
+position = Vector2(2680, 320)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

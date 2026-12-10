@@ -1,0 +1,109 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="LeftStats" type="VBoxContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HPRow" type="HBoxContainer" parent="MarginContainer/TopBar/LeftStats"]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="MarginContainer/TopBar/LeftStats/HPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP 10/10"
+
+[node name="HPBar" type="ProgressBar" parent="MarginContainer/TopBar/LeftStats/HPRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 14)
+layout_mode = 2
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="WeaponLabel" type="Label" parent="MarginContainer/TopBar/LeftStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "WEAPON: SMG"
+
+[node name="BossPanel" type="VBoxContainer" parent="MarginContainer/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="BossName" type="Label" parent="MarginContainer/TopBar/BossPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "COLONEL GATLING"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="MarginContainer/TopBar/BossPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 14)
+layout_mode = 2
+max_value = 85.0
+value = 85.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SCORE: 000000"
+horizontal_alignment = 2
+
+[node name="ControlsHint" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+text = "[A/D] Move   [S/Down] Crouch   [W/Up] Aim Up   [K/Z/X] Jump   [SPACE] Shoot"
+horizontal_alignment = 1
+
+[node name="EndPanel" type="PanelContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EndTitle" type="Label" parent="MarginContainer/EndPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MISSION COMPLETE!"
+horizontal_alignment = 1
+
+[node name="EndScore" type="Label" parent="MarginContainer/EndPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FINAL SCORE: 000000"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="MarginContainer/EndPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RESTART"

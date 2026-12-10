@@ -1,0 +1,87 @@
+{
+  "project": "VwV - Metal Rambo",
+  "engine": "Godot 4.7.2 (gl_compatibility)",
+  "assets": [
+    {
+      "id": "player_rambo",
+      "path": "assets/sprites/player_rambo.png",
+      "role": "playable_character",
+      "size": "64x64",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "enemy_pistol",
+      "path": "assets/sprites/enemy_pistol.png",
+      "role": "enemy_soldier_pistol",
+      "size": "64x64",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "enemy_smg",
+      "path": "assets/sprites/enemy_smg.png",
+      "role": "enemy_soldier_smg",
+      "size": "64x64",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "enemy_rpg",
+      "path": "assets/sprites/enemy_rpg.png",
+      "role": "enemy_soldier_rpg",
+      "size": "64x64",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "boss_gatling",
+      "path": "assets/sprites/boss_gatling.png",
+      "role": "stage_boss",
+      "size": "128x128",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "pickup_rifle",
+      "path": "assets/sprites/pickup_rifle.png",
+      "role": "weapon_upgrade_rifle",
+      "size": "32x32",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "pickup_mg",
+      "path": "assets/sprites/pickup_mg.png",
+      "role": "weapon_upgrade_mg",
+      "size": "32x32",
+      "require_alpha": true,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "bg_jungle",
+      "path": "assets/sprites/bg_jungle.png",
+      "role": "stage_background",
+      "size": "640x360",
+      "require_alpha": false,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    },
+    {
+      "id": "ground_tile",
+      "path": "assets/sprites/ground_tile.png",
+      "role": "terrain_tile",
+      "size": "64x64",
+      "require_alpha": false,
+      "source": { "kind": "ai_generated", "tool": "codex-cli" },
+      "technical_checks_passed": false
+    }
+  ]
+}
